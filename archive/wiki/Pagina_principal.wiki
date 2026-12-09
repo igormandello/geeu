@@ -1,0 +1,117 @@
+__NOTOC__
+== Bem-vindo(a) à wiki do {{SITENAME}}! ==
+Essa página além de ser uma introdução e um guia para pessoas que querem conhecer o GEEU também tem um intuito de ser uma wiki com informações e atividades do grupo e uma base da dados sobre escalada em geral.
+[[Arquivo:Ramon-1.jpg|centro|semmoldura|800x800px]]
+
+== O que é o GEEU? ==
+O [[GEEU|Grupo de Escalada Esportiva da Unicamp]] foi criado na década de 1990 nas dependências da Faculdade de Educação Física da Unicamp com o objetivo de incentivar a prática da escalada esportiva e reunir escaladores. 
+
+O grupo funciona com o trabalho voluntário e com a contribuição financeira de seus membros. '''O Geeu não é uma academia de escalada''', espera-se que todas as pessoas que frequentam o espaço ajudem a manter o grupo. Para mais detalhes de como ajudar, veja [[lista de tarefas]] necessárias para o grupo se manter funcionando. 
+
+Para maiores informações sobre o grupo acesse o artigo dedicado ao [[GEEU]]. 
+
+Além disso, caso tenha interesse confira nosso [[Manual para novos membros]]. 
+
+== Venha escalar! ==
+O GEEU está funcionando normalmente!!
+
+Para virar membro ou visitar o GEEU, basta preencher esse [https://forms.gle/Tg21oX32S4JEyUYT7 forms] e seguir as instruções:
+
+== Segurança! ==
+As noções básicas de segurança serão passadas por membros e monitores no local. Entretanto, temos um [[Manual para novos membros]] rico em informações. 
+
+== Perguntas frequentes ==
+
+=== Quem pode ir? ===
+Qualquer pessoa. Alunos, professores, funcionários, estrangeiros, e mesmo pessoas sem vínculo nenhum com a Unicamp.
+
+=== Vocês dão aula de escalada? E cursos de escalada em rocha? ===
+Não oferecemos cursos nem aulas de escalada. No entanto, mesmo que você nunca tenha escalado, pode ir nas monitorias que te ajudaremos com o básico.
+
+=== Preciso agendar? ===
+Não. Pode ir em qualquer horário de monitoria sem aviso prévio. As monitorias são oferecidas por membros do grupo que, durante seu horário pessoal de treino, se dispõem a receber novas pessoas, de forma totalmente voluntária. Veja a [[tabela de horários]] para conferir os horários de monitoria.
+
+=== Qual a diferença entre [[muro]] e [[boulder]]? ===
+São duas modalidades diferentes de escalada. No muro do GEEU a escalada é feita com cordas, em [[Top-rope|top-rope.]] O [[Boulder]] é uma estrutura menor que fica ao lado do muro. Nele a escalada é feita sem cordas, e a segurança fica por conta de crashpads e pessoas.
+
+=== O que eu preciso levar? ===
+Só é necessário preencher e assinar virtualmente com assinatura GOV o [[termo de responsabilidade]]. O grupo fornece todos os [[equipamentos]] necessários. Caso tenha equipamentos, pode levar sapatilha, magnésio e cadeirinha.
+
+=== Ainda tem dúvidas? ===
+Passe no GEEU pra perguntar pessoalmente ou mande um email pra nós pela [[lista de emails]], que é o meio de comunicação oficial do grupo.
+
+== Como chegar ==
+O Geeu está localizado na [https://maps.app.goo.gl/kidmZCt6LyMye2tMA| Faculdade de Educação Física da Unicamp]
+
+<mapframe width="350" height="350" zoom="16" longitude="-47.07171" latitude="-22.81399">
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fill": "#ff0000",
+        "fill-opacity": 0.5,
+        "stroke-width": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-47.0717507892, -22.8134986670],
+            [-47.0714439417, -22.8137815097],
+            [-47.0717692108, -22.8140813330],
+            [-47.0720760583, -22.8137984903],
+            [-47.0717507892, -22.8134986670]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stroke": "#ff0000",
+        "stroke-width": 2,
+        "stroke-opacity": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-47.0735029260, -22.8153965766],
+          [-47.0719226346, -22.8139399117]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stroke": "#ff0000",
+        "stroke-width": 2,
+        "stroke-opacity": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-47.0719226346, -22.8139399117],
+          [-47.0719932596, -22.8141828682]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "stroke": "#ff0000",
+        "stroke-width": 2,
+        "stroke-opacity": 1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-47.0719226346, -22.8139399117],
+          [-47.0721862107, -22.8140050117]
+        ]
+      }
+    }
+  ]
+}
+</mapframe>

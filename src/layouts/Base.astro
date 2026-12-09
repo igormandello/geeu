@@ -1,0 +1,303 @@
+---
+import site from '../../content/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="/" class="brand"><img src="/logo.svg" alt="GEEU" width="51" height="40" /></a>
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="/#horarios">Horários</a></li>
+            <li><a href="/#participar">Como participar</a></li>
+            <li><a href="/seguranca">Segurança</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/#diretoria">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Diretoria: <a href={`mailto:${site.emailDiretoria}`}>{site.emailDiretoria}</a></p>
+        <p>Lista dos membros: <a href={`mailto:${site.emailMembros}`}>{site.emailMembros}</a></p>
+        <p>Conteúdo adaptado da antiga wiki do GEEU, licenciado sob <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+        <p>© {new Date().getFullYear()} GEEU — Grupo de Escalada Esportiva da Unicamp</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* --accent is the logo red (#da251d) darkened so text/links pass AA on both --bg and --surface. */
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f3f0;
+    --fg: #1f1a17;
+    --muted: #5f5752;
+    --accent: #c4211a;
+    --accent-contrast: #ffffff;
+    --border: #ddd6d0;
+    --radius: 0.75rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.2;
+    margin: 1.75em 0 0.5em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-top: 0.5em;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+  }
+
+  main > section > h2:first-child {
+    margin-top: 0;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  img,
+  iframe {
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 0.15em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :target {
+    scroll-margin-top: 1rem;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95em;
+  }
+
+  .wrap {
+    max-width: 64rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 1;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-radius: var(--radius);
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .brand {
+    display: flex;
+  }
+
+  .site-header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header nav a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-header nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  main > section,
+  main > article {
+    padding-block: 2.5rem;
+  }
+
+  main > section + section {
+    border-top: 1px solid var(--border);
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    padding-block: 1.5rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .site-footer p {
+    margin: 0.25rem 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    background: color-mix(in srgb, var(--accent) 80%, black);
+    border-color: color-mix(in srgb, var(--accent) 80%, black);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .card > :first-child {
+    margin-top: 0;
+  }
+
+  .card > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Markdown tables can't be wrapped without a plugin, so the table itself scrolls on narrow screens. */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-block: 1rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--surface);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--surface);
+  }
+</style>

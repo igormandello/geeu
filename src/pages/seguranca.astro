@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../../content/site.json';
+import { Content, frontmatter } from '../../content/seguranca.md';
+---
+
+<Base
+  title="Segurança — GEEU"
+  description="Normas básicas de segurança para escalar no muro e no boulder do GEEU, na FEF/Unicamp: equipamentos, verificações, descida e graduação das vias."
+>
+  <article>
+    <p><a href="/">Voltar para a página inicial</a></p>
+    <h1>{frontmatter.titulo}</h1>
+    <Content />
+    <p class="actions">
+      <a class="btn" href={site.manual} target="_blank" rel="noopener">Manual completo (PDF)</a>
+      <a class="btn btn-secondary" href="/">Voltar para a página inicial</a>
+    </p>
+  </article>
+</Base>

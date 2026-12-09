@@ -1,0 +1,129 @@
+---
+import { csvUrl } from '../lib/schedule.js';
+
+interface Props {
+  sheetUrl: string;
+}
+
+const { sheetUrl } = Astro.props;
+// Throws on a bad link so the build fails loudly instead of shipping a broken schedule.
+const csv = csvUrl(sheetUrl);
+---
+
+<div class="schedule" data-csv={csv}>
+  <p class="schedule-status" aria-live="polite"></p>
+  <div class="schedule-days"></div>
+  <p><a href={sheetUrl} target="_blank" rel="noopener">Ver planilha original</a></p>
+  <noscript>
+    <p>Os horários são carregados com JavaScript. Você pode <a href={sheetUrl}>consultar a planilha diretamente</a>.</p>
+  </noscript>
+</div>
+
+<script>
+  import { parseSchedule } from '../lib/schedule.js';
+
+  const DAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+  // append() turns strings into text nodes: sheet data is untrusted, never use innerHTML here.
+  const el = (tag, ...children) => {
+    const node = document.createElement(tag);
+    node.append(...children);
+    return node;
+  };
+
+  function card(day, today) {
+    const h3 = el('h3', DAY_NAMES[day.weekday] ?? day.label);
+    const article = el('article', h3);
+    if (day.weekday === today) {
+      article.setAttribute('aria-current', 'date');
+      const badge = el('span', 'Hoje');
+      badge.className = 'schedule-today';
+      h3.append(' ', badge);
+    }
+    if (day.entries.length) {
+      const ul = el('ul', ...day.entries.map(({ slot, names }) => el('li', el('strong', slot), ' ', names.join(', '))));
+      ul.setAttribute('role', 'list'); // Safari drops list semantics with list-style: none
+      article.append(ul);
+    } else {
+      article.append(el('p', 'Sem monitoria'));
+    }
+    return article;
+  }
+
+  for (const root of document.querySelectorAll('.schedule')) {
+    const status = root.querySelector('.schedule-status');
+    status.textContent = 'Carregando horários…'; // set here so JS-off visitors only see the <noscript> text
+    fetch(root.dataset.csv)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .then((text) => {
+        const { days } = parseSchedule(text);
+        if (!days.length) throw new Error('No days found in the sheet');
+        const today = new Date().getDay();
+        root.querySelector('.schedule-days').replaceChildren(...days.map((day) => card(day, today)));
+        status.textContent = 'Horários atualizados direto da planilha da diretoria.';
+      })
+      .catch((err) => {
+        console.error(err);
+        status.textContent = 'Não foi possível carregar os horários.';
+      });
+  }
+</script>
+
+<style>
+  .schedule-status {
+    color: var(--muted);
+  }
+  .schedule-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  /* Cards are created by the script, so scoped styles must go through :global(). */
+  .schedule-days :global(article) {
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+  .schedule-days :global(article[aria-current='date']) {
+    border: 2px solid var(--accent);
+  }
+  .schedule-days :global(h3) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+  .schedule-days :global(.schedule-today) {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .schedule-days :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .schedule-days :global(li) {
+    padding-block: 0.35rem;
+  }
+  .schedule-days :global(li + li) {
+    border-top: 1px solid var(--border);
+  }
+  .schedule-days :global(strong) {
+    font-variant-numeric: tabular-nums;
+  }
+  .schedule-days :global(article > p) {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

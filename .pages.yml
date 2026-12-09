@@ -1,0 +1,138 @@
+# Pages CMS (https://pagescms.org/docs/reference/). Every key in content/site.json and every
+# frontmatter key must be declared here: on save, Pages CMS drops keys its fields don't describe.
+content:
+  - name: site
+    label: Configurações e links
+    type: file
+    path: content/site.json
+    operations: false
+    fields:
+      - name: formularioVisitante
+        label: Formulário de visitante
+        description: Link do Google Forms para quem quer fazer as 3 visitas gratuitas.
+        type: string
+        required: true
+        pattern:
+          regex: '^https://\S+$'
+          message: Cole um link completo, começando com https://
+      - name: formularioSemestre
+        label: Formulário de inscrição do semestre
+        description: Link do formulário do semestre. **Deixe vazio** para mostrar "inscrições fechadas".
+        type: string
+        pattern:
+          regex: '^(https://\S+)?$'
+          message: Cole um link completo, começando com https://, ou deixe vazio.
+      - name: termo
+        label: Termo de responsabilidade
+        description: Link do termo de responsabilidade (Google Drive).
+        type: string
+        required: true
+        pattern:
+          regex: '^https://\S+$'
+          message: Cole um link completo, começando com https://
+      - name: manual
+        label: Manual do novo membro (PDF)
+        description: Link do PDF do manual (Google Drive).
+        type: string
+        required: true
+        pattern:
+          regex: '^https://\S+$'
+          message: Cole um link completo, começando com https://
+      - name: planilhaHorarios
+        label: Planilha de horários de monitoria
+        description: Link de compartilhamento da planilha do Google. Ela precisa estar como "qualquer pessoa com o link pode ver". Os horários em si são editados **na planilha**, não aqui.
+        type: string
+        required: true
+        pattern:
+          regex: '^https://docs\.google\.com/spreadsheets/d/[\w-]+\S*$'
+          message: Cole o link da planilha (https://docs.google.com/spreadsheets/d/...).
+      - name: mensalidade
+        label: Valor da mensalidade
+        description: 'Texto exibido no site, por exemplo: R$ 100,00'
+        type: string
+        required: true
+      - name: pixTipo
+        label: Tipo da chave PIX
+        description: 'Por exemplo: CNPJ, CPF, e-mail, telefone ou chave aleatória.'
+        type: string
+        required: true
+      - name: pixChave
+        label: Chave PIX
+        description: Use a chave PIX do grupo, nunca a de uma pessoa (o repositório é público).
+        type: string
+        required: true
+      - name: emailDiretoria
+        label: E-mail da diretoria
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Digite um e-mail válido.
+      - name: emailMembros
+        label: E-mail da lista de membros
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Digite um e-mail válido.
+      - name: mapa
+        label: Link do mapa
+        description: Link do Google Maps para a FEF / muro do GEEU.
+        type: string
+        required: true
+        pattern:
+          regex: '^https://\S+$'
+          message: Cole um link completo, começando com https://
+      - name: diretoria
+        label: Diretoria
+        description: Cargos e nomes da diretoria atual. Atualize a cada eleição. Só o nome, sem telefone ou e-mail pessoal.
+        type: object
+        list: true
+        fields:
+          - name: cargo
+            label: Cargo
+            type: string
+            required: true
+          - name: nome
+            label: Nome
+            type: string
+            required: true
+
+  - name: inicio
+    label: Página inicial — seções
+    type: collection
+    path: content/home
+    # The 5 files are rendered by fixed code in src/pages/index.astro; only editing is allowed.
+    operations: false
+    view:
+      fields: [titulo, name]
+    fields:
+      - name: titulo
+        label: Título da seção
+        type: string
+        required: true
+      - name: body
+        label: Texto
+        description: Subtítulos dentro da seção usam o nível 3 (###). Links do site.json (formulários, termo, manual, mapa) já aparecem automaticamente; não cole aqui.
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
+  - name: seguranca
+    label: Segurança / manual
+    type: file
+    path: content/seguranca.md
+    operations: false
+    fields:
+      - name: titulo
+        label: Título da página
+        type: string
+        required: true
+      - name: body
+        label: Texto
+        description: Subtítulos usam o nível 2 (##), e o nível 3 (###) dentro deles.
+        type: rich-text
+        options:
+          format: markdown
+          media: false

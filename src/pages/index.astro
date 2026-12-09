@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Schedule from '../components/Schedule.astro';
+import CopyField from '../components/CopyField.astro';
+import site from '../../content/site.json';
+import { Content as Sobre, frontmatter as sobreFm } from '../../content/home/sobre.md';
+import { Content as Participar, frontmatter as participarFm } from '../../content/home/participar.md';
+import { Content as Faq, frontmatter as faqFm } from '../../content/home/faq.md';
+import { Content as ComoAjudar, frontmatter as ajudarFm } from '../../content/home/como-ajudar.md';
+import { Content as ComoChegar, frontmatter as chegarFm } from '../../content/home/como-chegar.md';
+
+const diretoriaMailto = `mailto:${site.emailDiretoria}`;
+---
+
+<Base
+  title="GEEU — Grupo de Escalada Esportiva da Unicamp"
+  description="Grupo de escalada esportiva e boulder da Unicamp, na FEF, desde 1991. Aberto a todos e mantido por voluntários: veja horários de monitoria, como participar e regras de segurança."
+>
+  <div class="hero">
+    <img src="/logo.svg" alt="" width="160" height="125" />
+    <h1>Grupo de Escalada Esportiva da Unicamp</h1>
+    <p class="tagline">Escalada esportiva e boulder na FEF/Unicamp, desde 1991. Feito por voluntários.</p>
+    <p class="actions">
+      <a class="btn" href={site.formularioVisitante} target="_blank" rel="noopener">Quero visitar</a>
+      <a class="btn btn-secondary" href="#horarios">Ver horários</a>
+    </p>
+  </div>
+
+  <section id="sobre">
+    <h2>{sobreFm.titulo}</h2>
+    <Sobre />
+  </section>
+
+  <section id="horarios">
+    <h2>Horários de monitoria</h2>
+    <p>O muro só pode ser usado com um monitor presente.</p>
+    <Schedule sheetUrl={site.planilhaHorarios} />
+  </section>
+
+  <section id="participar">
+    <h2>{participarFm.titulo}</h2>
+    <Participar />
+    <div class="card">
+      <h3>Formulários e pagamento</h3>
+      <p class="actions">
+        <a class="btn" href={site.formularioVisitante} target="_blank" rel="noopener">Formulário de visitante</a>
+        <a class="btn btn-secondary" href={site.termo} target="_blank" rel="noopener">Termo de responsabilidade</a>
+      </p>
+      <p>Contribuição semestral: <strong>{site.mensalidade}</strong></p>
+      {
+        site.formularioSemestre ? (
+          <p>
+            <a class="btn" href={site.formularioSemestre} target="_blank" rel="noopener">Formulário do semestre</a>
+          </p>
+        ) : (
+          <p>Inscrições do semestre fechadas no momento — fale com a diretoria (<a href={diretoriaMailto}>{site.emailDiretoria}</a>).</p>
+        )
+      }
+      <CopyField label={`Chave PIX (${site.pixTipo})`} value={site.pixChave} />
+      <ul>
+        <li><a href={site.manual} target="_blank" rel="noopener">Manual do novo membro (PDF)</a></li>
+        <li><a href="/seguranca">Segurança: o básico antes de escalar</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>{faqFm.titulo}</h2>
+    <Faq />
+  </section>
+
+  <section id="ajudar">
+    <h2>{ajudarFm.titulo}</h2>
+    <ComoAjudar />
+  </section>
+
+  <section id="diretoria">
+    <h2>Diretoria e contato</h2>
+    <dl class="diretoria">
+      {
+        site.diretoria.map(({ cargo, nome }) => (
+          <div class="card">
+            <dt>{cargo}</dt>
+            <dd>{nome}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <h3>Contato</h3>
+    <ul>
+      <li>Diretoria: <a href={diretoriaMailto}>{site.emailDiretoria}</a></li>
+      <li><a href={`mailto:${site.emailMembros}`}>{site.emailMembros}</a>: lista de e-mails dos membros, canal oficial do grupo</li>
+    </ul>
+  </section>
+
+  <section id="como-chegar">
+    <h2>{chegarFm.titulo}</h2>
+    <ComoChegar />
+    <p><a class="btn" href={site.mapa} target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+    {/* FEF/Unicamp coordinates are hardcoded: the building doesn't move. */}
+    <iframe class="map" title="Mapa: FEF Unicamp" loading="lazy" src="https://www.google.com/maps?q=-22.81399,-47.07171&z=17&output=embed"></iframe>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: 2.5rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero h1 {
+    margin: 1rem 0 0.5rem;
+  }
+
+  .tagline {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+    font-size: 1.2rem;
+  }
+
+  .hero .actions {
+    margin: 0;
+  }
+
+  .diretoria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 28rem;
+    margin-top: 1rem;
+    border: 0;
+    border-radius: var(--radius);
+  }
+</style>

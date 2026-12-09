@@ -1,0 +1,40 @@
+== [[Monitoria]] ==
+Para o [[GEEU]] funcionar é necessário que membros qualificados do assumam algum horário de [[monitoria]]
+
+== [[Manutenção]] ==
+Periodicamente o [[GEEU]] faz manutenção no [[muro]] e no [[boulder]]
+
+== Tarefas burocráticas ==
+
+=== [[Registro da diretoria]] ===
+A cada eleição de uma nova diretoria (anual)  o GEEU precisa fazer registro no cartório...
+
+=== [[Lista de membros]] ===
+O grupo precisa manter uma lista atualizada de membros e o status de cada um: Monitor..
+
+== Administração e manutenção da Wiki ==
+
+=== Aprendendo a editar ===
+Para quem é novo no mundo da edição de uma Wiki recomenda-se fazer o tutorial da Wikipédia, já que ela usa o mesmo software usado nesta wiki <blockquote>https://pt.wikipedia.org/wiki/Ajuda:Tutorial</blockquote>
+
+=== Promoção de usuários a Administradores e Burocratas ===
+A gestão de privilégios de Wikis que usam o software MediaWiki é feita através usuários com permissões elevadas.
+
+O [https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:Burocratas Burocrata]  tem a permissão de promover usuários até o mesmo nível (burocrata) além de rebaixar, bloquear e remover usuários.
+
+A wiki precisa de alguns burocratas e alguns administradores para que a gestão do site seja descentralizada, permitindo que mesmo na ausência de criadores e idealizadores da Wiki/site, seja possível adicionar, remover, alterar o conteúdo desta Wiki. 
+
+É sempre saudável que esta wiki tenha pelo menos 3 burocratas e o dobro de administradores.
+
+=== Configurações do "LocalSettings.php" ===
+O [https://meta.miraheze.org/wiki/Miraheze_Meta Miraheze] usa uma [[Especial:ManageWiki/settings|inteface própria]] que permite alterar algumas variáveis no que seria o [https://www.mediawiki.org/wiki/Manual:LocalSettings.php LocalSettings.php] de uma Wiki dedicada, com isso é possível customizar, com algumas limitações. a wiki para os desejos do grupo.
+
+==== Configurar logo e favicon: ====
+Fazer upload dos ícones existentes do GEEU e criar a página [[galeria de arte]] com todas as artes criadas por membros do GEEU.
+
+Manual: https://meta.miraheze.org/wiki/ManageWiki#How_do_I_change_my_logo.2Ffavicon.3F
+
+Link para interface de edição, aba '''Estilo''': [[Especial:ManageWiki/settings]]
+
+=== Configurar extensões ===
+<s>Extensão https://www.mediawiki.org/wiki/Extension:Kartographer e  https://maps.extension.wiki/wiki/Maps_for_MediaWiki<nowiki/>não estão funcionado, entender e corrigir</s> ✅ Feito

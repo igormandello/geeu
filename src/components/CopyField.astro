@@ -1,0 +1,63 @@
+---
+interface Props {
+  label: string;
+  value: string;
+}
+
+const { label, value } = Astro.props;
+---
+
+<div class="copy-field">
+  <span class="copy-label">{label}</span>
+  <code>{value}</code>
+  <button type="button" class="btn btn-secondary" aria-label={`Copiar ${label}`}>Copiar</button>
+  <span class="copy-status" aria-live="polite"></span>
+</div>
+
+<script>
+  for (const field of document.querySelectorAll('.copy-field')) {
+    const status = field.querySelector('.copy-status');
+    let timer;
+    field.querySelector('button').addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        // Throws (and lands in catch) when the Clipboard API is missing, e.g. on plain http.
+        await navigator.clipboard.writeText(field.querySelector('code').textContent);
+        status.textContent = 'Copiado!';
+        timer = setTimeout(() => (status.textContent = ''), 2000);
+      } catch {
+        status.textContent = 'Não foi possível copiar — selecione o texto e copie manualmente.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .copy-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-block: 1rem;
+  }
+
+  .copy-label {
+    flex-basis: 100%;
+    font-weight: 600;
+  }
+
+  code {
+    padding: 0.4rem 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    /* One tap/click selects the whole key, which makes the manual-copy fallback easy. */
+    user-select: all;
+  }
+
+  .copy-status {
+    flex-basis: 100%;
+    color: var(--muted);
+  }
+</style>
