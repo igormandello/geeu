@@ -7,17 +7,9 @@ content:
     path: content/site.json
     operations: false
     fields:
-      - name: formularioVisitante
-        label: Formulário de visitante
-        description: Link do Google Forms para quem quer fazer as 3 visitas gratuitas.
-        type: string
-        required: true
-        pattern:
-          regex: '^https://\S+$'
-          message: Cole um link completo, começando com https://
-      - name: formularioSemestre
-        label: Formulário de inscrição do semestre
-        description: Link do formulário do semestre. **Deixe vazio** para mostrar "inscrições fechadas".
+      - name: formulario
+        label: Formulário do semestre (visitantes e membros)
+        description: Link do Google Forms do semestre, o mesmo para visitantes e membros. **Deixe vazio** ao fim do semestre para mostrar "formulário fechado".
         type: string
         pattern:
           regex: '^(https://\S+)?$'

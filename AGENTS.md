@@ -16,7 +16,7 @@ A diretoria muda todo ano e quase ninguém programa. Por isso o site precisa con
 
 ```
 content/site.json            links e valores que a diretoria muda (chaves abaixo)
-content/home/*.md            seções da página inicial: sobre, participar, faq, como-ajudar, como-chegar
+content/home/*.md            seções da página inicial: sobre, horarios (texto abaixo dos horários), participar, faq, como-ajudar, como-chegar
 content/seguranca.md         página /seguranca (manual de segurança)
 src/layouts/Base.astro       estrutura HTML, menu, rodapé, CSS global (variáveis --bg --surface --fg --muted --accent --accent-contrast --border --radius)
 src/pages/index.astro        página inicial (ids das seções: sobre, horarios, participar, faq, ajudar, diretoria, como-chegar)
@@ -30,7 +30,7 @@ archive/wiki/                texto da wiki antiga (NÃO é publicado; só consul
 netlify.toml                 configuração de build do Netlify
 ```
 
-Chaves de `content/site.json`: `formularioVisitante`, `formularioSemestre` (`""` = mostra "inscrições fechadas"), `termo`, `manual`, `planilhaHorarios`, `mensalidade`, `pixTipo`, `pixChave`, `emailDiretoria`, `emailMembros`, `mapa`, `diretoria` (lista de `{ "cargo", "nome" }`).
+Chaves de `content/site.json`: `formulario` (um só link para visitantes e membros; `""` = mostra "formulário fechado"), `termo`, `manual`, `planilhaHorarios`, `mensalidade`, `pixTipo`, `pixChave`, `emailDiretoria`, `emailMembros`, `mapa`, `diretoria` (lista de `{ "cargo", "nome" }`).
 
 ## Onde mudar o quê
 
@@ -38,8 +38,8 @@ Chaves de `content/site.json`: `formularioVisitante`, `formularioSemestre` (`""`
 | --- | --- |
 | Horários de monitoria | **Na planilha do Google**, não no repositório. O site lê a planilha ao vivo, sem novo deploy. |
 | Link da planilha de horários | `content/site.json` → `planilhaHorarios` |
-| Abrir/fechar inscrições do semestre | `content/site.json` → `formularioSemestre` (link para abrir, `""` para fechar) |
-| Formulário de visitante, termo, manual em PDF, mapa | `content/site.json` → `formularioVisitante`, `termo`, `manual`, `mapa` |
+| Abrir/fechar o formulário do semestre (visitantes e membros) | `content/site.json` → `formulario` (link para abrir, `""` para fechar) |
+| Termo, manual em PDF, mapa | `content/site.json` → `termo`, `manual`, `mapa` |
 | Mensalidade, PIX | `content/site.json` → `mensalidade`, `pixTipo`, `pixChave` |
 | E-mails de contato | `content/site.json` → `emailDiretoria`, `emailMembros` |
 | Diretoria | `content/site.json` → `diretoria` |

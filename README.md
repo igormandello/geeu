@@ -51,7 +51,7 @@ Checklist anual:
 - [ ] Convidar a nova diretoria no Pages CMS e remover quem saiu.
 - [ ] Se quem mantém o site sair: transferir o repositório do GitHub e o site do Netlify para alguém da nova diretoria (ou para uma conta do grupo).
 - [ ] Conferir se a planilha de horários continua compartilhada como "qualquer pessoa com o link pode ver".
-- [ ] Todo semestre: atualizar `formularioSemestre` (link para abrir, vazio para fechar as inscrições).
+- [ ] Todo semestre: atualizar `formulario` com o link do novo formulário (o mesmo para visitantes e membros) e deixá-lo vazio quando ele fechar, ao fim do semestre.
 
 ## Migração da wiki
 

@@ -1,6 +1,5 @@
 {
-  "formularioVisitante": "https://forms.gle/Tg21oX32S4JEyUYT7",
-  "formularioSemestre": "",
+  "formulario": "https://forms.gle/Tg21oX32S4JEyUYT7",
   "termo": "https://drive.google.com/file/d/1Ix142kWYECCIpj8mpyP-6VXEZL2MTKBt/view",
   "manual": "https://drive.google.com/file/d/1eY76hMZovtyGoWb27jZJfm6tw1Wn2Hl2/view",
   "planilhaHorarios": "https://docs.google.com/spreadsheets/d/1QBZf0IKDRCIlzPPfnJ9sGvDZjSJpa4_-qR7Sqz-DBlc/edit",
@@ -11,9 +10,12 @@
   "emailMembros": "geeu-membros@googlegroups.com",
   "mapa": "https://maps.app.goo.gl/kidmZCt6LyMye2tMA",
   "diretoria": [
-    { "cargo": "Presidência", "nome": "A definir" },
-    { "cargo": "Tesouraria", "nome": "A definir" },
-    { "cargo": "Secretaria", "nome": "A definir" },
-    { "cargo": "Coordenação de monitoria", "nome": "A definir" }
+    { "cargo": "1º Coordenador Geral", "nome": "Pedro Comenda" },
+    { "cargo": "2º Coordenador Geral", "nome": "Antonio Carvalho" },
+    { "cargo": "3º Coordenador Geral", "nome": "André Paschoal" },
+    { "cargo": "Secretário Geral", "nome": "Pedro Ugarte" },
+    { "cargo": "Tesoureiro", "nome": "Igor Mandello" },
+    { "cargo": "Diretor de Imprensa e Relações Públicas", "nome": "João Targino" },
+    { "cargo": "Diretor de Atividades Sócio-Culturais", "nome": "Christian Massao Konishi" }
   ]
 }

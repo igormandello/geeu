@@ -6,7 +6,7 @@ Escalada é uma atividade de risco e deve ser praticada de acordo com as normas 
 
 ## Antes de começar
 
-- Preencha o formulário de visitante e assine o termo de responsabilidade. Os links estão na página inicial, em [Como participar](/#participar).
+- Preencha o formulário e assine o termo de responsabilidade. Os links estão na página inicial, em [Como participar](/#participar).
 - Nunca comece sozinho: dedique 10 minutos do seu tempo para verificar alguns passos.
 - Procure um membro ou monitor disponível. Acompanhar quem está começando é dever de todos os membros. Se a pessoa estiver sobrecarregada, procure outra, para não prejudicar o treino dela.
 - Use equipamento do seu tamanho: a cadeirinha não pode ficar nem muito apertada nem muito folgada, e a sapatilha deve ser do seu número. O magnésio é opcional.

@@ -4,6 +4,7 @@ import Schedule from '../components/Schedule.astro';
 import CopyField from '../components/CopyField.astro';
 import site from '../../content/site.json';
 import { Content as Sobre, frontmatter as sobreFm } from '../../content/home/sobre.md';
+import { Content as Horarios, frontmatter as horariosFm } from '../../content/home/horarios.md';
 import { Content as Participar, frontmatter as participarFm } from '../../content/home/participar.md';
 import { Content as Faq, frontmatter as faqFm } from '../../content/home/faq.md';
 import { Content as ComoAjudar, frontmatter as ajudarFm } from '../../content/home/como-ajudar.md';
@@ -21,7 +22,7 @@ const diretoriaMailto = `mailto:${site.emailDiretoria}`;
     <h1>Grupo de Escalada Esportiva da Unicamp</h1>
     <p class="tagline">Escalada esportiva e boulder na FEF/Unicamp, desde 1991. Feito por voluntários.</p>
     <p class="actions">
-      <a class="btn" href={site.formularioVisitante} target="_blank" rel="noopener">Quero visitar</a>
+      <a class="btn" href="#participar">Quero participar</a>
       <a class="btn btn-secondary" href="#horarios">Ver horários</a>
     </p>
   </div>
@@ -32,9 +33,9 @@ const diretoriaMailto = `mailto:${site.emailDiretoria}`;
   </section>
 
   <section id="horarios">
-    <h2>Horários de monitoria</h2>
-    <p>O muro só pode ser usado com um monitor presente.</p>
+    <h2>{horariosFm.titulo}</h2>
     <Schedule sheetUrl={site.planilhaHorarios} />
+    <Horarios />
   </section>
 
   <section id="participar">
@@ -42,20 +43,20 @@ const diretoriaMailto = `mailto:${site.emailDiretoria}`;
     <Participar />
     <div class="card">
       <h3>Formulários e pagamento</h3>
-      <p class="actions">
-        <a class="btn" href={site.formularioVisitante} target="_blank" rel="noopener">Formulário de visitante</a>
-        <a class="btn btn-secondary" href={site.termo} target="_blank" rel="noopener">Termo de responsabilidade</a>
-      </p>
-      <p>Contribuição semestral: <strong>{site.mensalidade}</strong></p>
       {
-        site.formularioSemestre ? (
-          <p>
-            <a class="btn" href={site.formularioSemestre} target="_blank" rel="noopener">Formulário do semestre</a>
+        site.formulario ? (
+          <p class="actions">
+            <a class="btn" href={site.formulario} target="_blank" rel="noopener">Formulário (visitantes e membros)</a>
+            <a class="btn btn-secondary" href={site.termo} target="_blank" rel="noopener">Termo de responsabilidade</a>
           </p>
         ) : (
-          <p>Inscrições do semestre fechadas no momento — fale com a diretoria (<a href={diretoriaMailto}>{site.emailDiretoria}</a>).</p>
+          <>
+            <p>O formulário está fechado no momento: ele fecha ao fim de cada semestre. Dúvidas? Fale com a diretoria (<a href={diretoriaMailto}>{site.emailDiretoria}</a>).</p>
+            <p><a class="btn btn-secondary" href={site.termo} target="_blank" rel="noopener">Termo de responsabilidade</a></p>
+          </>
         )
       }
+      <p>Contribuição semestral: <strong>{site.mensalidade}</strong></p>
       <CopyField label={`Chave PIX (${site.pixTipo})`} value={site.pixChave} />
       <ul>
         <li><a href={site.manual} target="_blank" rel="noopener">Manual do novo membro (PDF)</a></li>
